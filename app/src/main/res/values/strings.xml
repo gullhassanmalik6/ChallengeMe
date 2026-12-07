@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ChallengeMe</string>
+    <string name="app_tagline">One day. One challenge. A better you.</string>
+
+    <string name="splash_destination_label">Splash</string>
+    <string name="auth_welcome_destination_label">Welcome</string>
+    <string name="home_destination_label">Home</string>
+    <string name="splash_loading_content_description">Loading ChallengeMe</string>
+
+    <string name="action_login">Log in</string>
+    <string name="action_register">Create account</string>
+    <string name="action_continue_as_guest">Continue as guest</string>
+    <string name="action_continue_with_google">Continue with Google</string>
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="action_email_verification_info">About email verification</string>
+    <string name="action_save_and_continue">Save and continue</string>
+    <string name="action_skip_for_now">Skip for now</string>
+    <string name="action_logout">Log out</string>
+    <string name="action_delete_account">Delete account</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+
+    <string name="login_title">Log in</string>
+    <string name="register_title">Create your account</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="hint_display_name">Display name</string>
+
+    <string name="notice_local_auth_adapter">Email and guest sign-in currently use a local development adapter. Google Sign-In and server auth require Firebase and backend configuration.</string>
+
+    <string name="onboarding_title">Personalize your challenges</string>
+    <string name="onboarding_subtitle">Answer what you can. You can change these later in settings.</string>
+    <string name="onboarding_age_group">Age group</string>
+    <string name="onboarding_interests">Interests</string>
+    <string name="onboarding_difficulty">Preferred difficulty</string>
+    <string name="onboarding_daily_time">Available daily time</string>
+    <string name="onboarding_activity_types">Preferred activity types</string>
+    <string name="onboarding_objectives">Personal objectives</string>
+    <string name="onboarding_notifications">Send daily challenge reminders</string>
+
+    <string name="age_13_17">13–17</string>
+    <string name="age_18_24">18–24</string>
+    <string name="age_25_34">25–34</string>
+    <string name="age_35_44">35–44</string>
+    <string name="age_45_plus">45+</string>
+
+    <string name="interest_personal_growth">Personal growth</string>
+    <string name="interest_fitness">Fitness</string>
+    <string name="interest_creativity">Creativity</string>
+    <string name="interest_knowledge">Knowledge</string>
+    <string name="interest_social">Social</string>
+    <string name="interest_kindness">Kindness</string>
+    <string name="interest_mindfulness">Mindfulness</string>
+    <string name="interest_adventure">Adventure</string>
+
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_hard">Hard</string>
+
+    <string name="daily_time_5">5 minutes</string>
+    <string name="daily_time_15">15 minutes</string>
+    <string name="daily_time_30">30 minutes</string>
+    <string name="daily_time_60">60 minutes</string>
+
+    <string name="activity_indoor">Indoor</string>
+    <string name="activity_outdoor">Outdoor</string>
+    <string name="activity_individual">Individual</string>
+    <string name="activity_social">Social</string>
+
+    <string name="objective_break_routine">Break routine</string>
+    <string name="objective_grow_confidence">Grow confidence</string>
+    <string name="objective_stay_active">Stay active</string>
+    <string name="objective_learn_more">Learn something new</string>
+    <string name="objective_connect_people">Connect with people</string>
+
+    <string name="home_welcome_format">Welcome, %1$s</string>
+    <string name="home_guest_label">explorer</string>
+    <string name="session_type_guest">Guest session (local)</string>
+    <string name="session_type_email">Email session (local)</string>
+
+    <string name="daily_challenge_section_title">Today\'s challenge</string>
+    <string name="daily_meta_format">%1$s · %2$d min · %3$d XP · %4$s</string>
+    <string name="replacements_remaining_format">Replacements left today: %1$d</string>
+    <string name="empty_daily_challenge">No daily challenge assigned yet.</string>
+    <string name="label_category_unknown">General</string>
+    <string name="action_open_challenge">Open challenge</string>
+    <string name="action_refresh_daily">Refresh daily challenge</string>
+    <string name="action_discover_challenges">Discover challenges</string>
+    <string name="action_mystery_challenge">Mystery challenge</string>
+
+    <string name="challenge_detail_title">Challenge</string>
+    <string name="challenge_meta_format">%1$s · %2$d min · %3$d XP</string>
+    <string name="challenge_status_format">Status: %1$s</string>
+    <string name="action_accept_challenge">Accept</string>
+    <string name="action_start_challenge">Start</string>
+    <string name="action_complete_challenge">Complete</string>
+    <string name="action_replace_challenge">Replace daily challenge</string>
+    <string name="action_save_challenge">Save for later</string>
+    <string name="action_abandon_challenge">Abandon</string>
+    <string name="message_challenge_saved">Challenge saved locally.</string>
+
+    <string name="discovery_title">Discover</string>
+    <string name="hint_search_challenges">Search challenges</string>
+    <string name="filter_all_categories">All categories</string>
+    <string name="filter_any_duration">Any duration</string>
+
+    <string name="mystery_title">Mystery challenge</string>
+    <string name="mystery_subtitle">Your next adventure is waiting.</string>
+    <string name="mystery_time_prompt">How much time do you have?</string>
+    <string name="action_reveal_challenge">Reveal my challenge</string>
+
+    <string name="completion_title">Complete challenge</string>
+    <string name="completion_self_confirm_hint">Confirm that you completed this challenge in real life.</string>
+    <string name="completion_text_hint">Write a short response about what you did or learned.</string>
+    <string name="completion_timer_hint">Run the timer, then submit when it finishes.</string>
+    <string name="completion_checklist_hint">Check off each step, then submit.</string>
+    <string name="completion_photo_hint">Photo upload is deferred. Add an optional private note for now.</string>
+    <string name="hint_completion_note">Notes (optional or required by method)</string>
+    <string name="action_start_timer">Start timer</string>
+    <string name="action_submit_completion">Submit completion</string>
+    <string name="timer_format">%1$02d:%2$02d</string>
+    <string name="message_challenge_completed_format">Completed! +%1$d XP</string>
+
+    <string name="feedback_title">How was it?</string>
+    <string name="feedback_enjoyment">Enjoyment</string>
+    <string name="feedback_difficulty">Felt difficulty</string>
+    <string name="hint_reflection">Optional reflection</string>
+    <string name="action_submit_feedback">Submit feedback</string>
+    <string name="action_skip_feedback">Skip feedback</string>
+    <string name="message_feedback_saved">Thanks for the feedback.</string>
+
+    <string name="delete_account_title">Delete account?</string>
+    <string name="delete_account_message">This clears your local session, local account credentials, and onboarding preferences on this device.</string>
+
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_network">No internet connection.</string>
+    <string name="error_display_name_required">Please enter a display name.</string>
+    <string name="error_credentials_required">Email and password are required.</string>
+    <string name="error_invalid_email">Enter a valid email address.</string>
+    <string name="error_password_too_short">Password must be at least 8 characters.</string>
+    <string name="error_account_exists">An account with this email already exists on this device.</string>
+    <string name="error_single_local_account">This development build supports one local email account per device.</string>
+    <string name="error_account_not_found">No local account found for this email.</string>
+    <string name="error_invalid_credentials">Incorrect email or password.</string>
+    <string name="error_passwords_do_not_match">Passwords do not match.</string>
+    <string name="error_google_not_configured">Google Sign-In requires Firebase configuration and is not available yet.</string>
+    <string name="error_daily_challenge_unavailable">Could not assign a suitable daily challenge.</string>
+    <string name="error_challenge_not_found">Challenge not found.</string>
+    <string name="error_no_replacements">No daily replacements left today.</string>
+    <string name="error_invalid_challenge_state">That action is not available for the current challenge state.</string>
+    <string name="error_completion_note_required">Please write a short response before submitting.</string>
+    <string name="error_checklist_incomplete">Complete all checklist steps before submitting.</string>
+    <string name="error_timer_incomplete">Finish the timer before submitting.</string>
+    <string name="message_password_recovery_requires_backend">Password recovery requires the ChallengeMe backend and is not available in this local build.</string>
+    <string name="message_email_verification_requires_backend">Email verification requires the ChallengeMe backend and is not available in this local build.</string>
+</resources>
+
