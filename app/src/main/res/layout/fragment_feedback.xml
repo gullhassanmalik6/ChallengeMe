@@ -20,6 +20,16 @@
             android:textAppearance="?attr/textAppearanceHeadlineSmall" />
 
         <TextView
+            android:id="@+id/xp_earned_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:visibility="gone"
+            tools:text="You earned 45 XP on this challenge."
+            tools:visibility="visible" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_large"

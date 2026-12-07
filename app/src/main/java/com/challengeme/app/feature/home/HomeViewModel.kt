@@ -7,8 +7,10 @@ import com.challengeme.app.core.common.Result
 import com.challengeme.app.core.ui.UiEvent
 import com.challengeme.app.domain.model.DailyChallenge
 import com.challengeme.app.domain.model.SessionType
+import com.challengeme.app.domain.model.UserProgress
 import com.challengeme.app.domain.repository.AuthRepository
 import com.challengeme.app.domain.repository.ChallengeRepository
+import com.challengeme.app.domain.repository.ProgressRepository
 import com.challengeme.app.domain.repository.UserPreferencesRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -30,6 +32,7 @@ data class HomeUiState(
     val welcomeName: String = "",
     val sessionLabelRes: Int = R.string.session_type_guest,
     val daily: DailyChallenge? = null,
+    val progress: UserProgress? = null,
     val errorMessageRes: Int? = null,
     val isBusy: Boolean = false,
 )
@@ -40,6 +43,7 @@ class HomeViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val challengeRepository: ChallengeRepository,
     private val userPreferencesRepository: UserPreferencesRepository,
+    private val progressRepository: ProgressRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -50,6 +54,7 @@ class HomeViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
+            progressRepository.ensureReady()
             val session = authRepository.session.filterNotNull().first()
             _uiState.update {
                 it.copy(
@@ -72,6 +77,17 @@ class HomeViewModel @Inject constructor(
                 }
                 .collect { daily ->
                     _uiState.update { it.copy(isLoading = false, daily = daily) }
+                }
+        }
+
+        viewModelScope.launch {
+            authRepository.session
+                .filterNotNull()
+                .flatMapLatest { session ->
+                    progressRepository.observeProgress(session.userId)
+                }
+                .collect { progress ->
+                    _uiState.update { it.copy(progress = progress) }
                 }
         }
     }
@@ -117,6 +133,14 @@ class HomeViewModel @Inject constructor(
 
     fun openMystery() {
         viewModelScope.launch { _events.emit(UiEvent.Navigate(R.id.mysteryFragment)) }
+    }
+
+    fun openStats() {
+        viewModelScope.launch { _events.emit(UiEvent.Navigate(R.id.statsFragment)) }
+    }
+
+    fun openAchievements() {
+        viewModelScope.launch { _events.emit(UiEvent.Navigate(R.id.achievementsFragment)) }
     }
 
     fun onLogoutClicked() {

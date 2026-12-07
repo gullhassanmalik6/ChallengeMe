@@ -2,12 +2,17 @@ package com.challengeme.app.di
 
 import android.content.Context
 import androidx.room.Room
+import com.challengeme.app.data.local.dao.AchievementDao
 import com.challengeme.app.data.local.dao.CategoryDao
 import com.challengeme.app.data.local.dao.ChallengeAssignmentDao
 import com.challengeme.app.data.local.dao.ChallengeDao
 import com.challengeme.app.data.local.dao.ChallengeFeedbackDao
 import com.challengeme.app.data.local.dao.SavedChallengeDao
+import com.challengeme.app.data.local.dao.UserAchievementDao
+import com.challengeme.app.data.local.dao.UserProgressDao
+import com.challengeme.app.data.local.dao.XpTransactionDao
 import com.challengeme.app.data.local.database.ChallengeMeDatabase
+import com.challengeme.app.data.local.database.ChallengeMeMigrations
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -27,7 +32,9 @@ object DatabaseModule {
         context,
         ChallengeMeDatabase::class.java,
         "challenge_me.db",
-    ).build()
+    )
+        .addMigrations(ChallengeMeMigrations.MIGRATION_1_2)
+        .build()
 
     @Provides
     fun provideCategoryDao(database: ChallengeMeDatabase): CategoryDao = database.categoryDao()
@@ -46,4 +53,20 @@ object DatabaseModule {
     @Provides
     fun provideSavedChallengeDao(database: ChallengeMeDatabase): SavedChallengeDao =
         database.savedChallengeDao()
+
+    @Provides
+    fun provideXpTransactionDao(database: ChallengeMeDatabase): XpTransactionDao =
+        database.xpTransactionDao()
+
+    @Provides
+    fun provideUserProgressDao(database: ChallengeMeDatabase): UserProgressDao =
+        database.userProgressDao()
+
+    @Provides
+    fun provideAchievementDao(database: ChallengeMeDatabase): AchievementDao =
+        database.achievementDao()
+
+    @Provides
+    fun provideUserAchievementDao(database: ChallengeMeDatabase): UserAchievementDao =
+        database.userAchievementDao()
 }

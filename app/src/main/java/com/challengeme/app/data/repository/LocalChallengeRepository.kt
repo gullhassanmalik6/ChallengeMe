@@ -21,6 +21,7 @@ import com.challengeme.app.domain.model.DailyChallenge
 import com.challengeme.app.domain.model.UserPreferences
 import com.challengeme.app.domain.repository.ChallengeFilters
 import com.challengeme.app.domain.repository.ChallengeRepository
+import com.challengeme.app.domain.repository.ProgressRepository
 import com.challengeme.app.domain.rules.ChallengeStateMachine
 import com.challengeme.app.domain.rules.DailyChallengeSelector
 import kotlinx.coroutines.flow.Flow
@@ -42,6 +43,7 @@ class LocalChallengeRepository @Inject constructor(
     private val assignmentDao: ChallengeAssignmentDao,
     private val feedbackDao: ChallengeFeedbackDao,
     private val savedChallengeDao: SavedChallengeDao,
+    private val progressRepository: ProgressRepository,
 ) : ChallengeRepository {
 
     private val seeded = AtomicBoolean(false)
@@ -214,7 +216,16 @@ class LocalChallengeRepository @Inject constructor(
             completionNote = completionNote,
         )
         assignmentDao.update(completed.toEntity())
-        return Result.success(completed)
+        val reward = progressRepository.recordChallengeCompletion(completed, challenge)
+        val awarded = when (reward) {
+            is Result.Success -> reward.data.totalXp.takeIf { it > 0 } ?: challenge.xpReward
+            is Result.Error -> challenge.xpReward
+        }
+        val withXp = completed.copy(xpAwarded = awarded)
+        if (withXp.xpAwarded != completed.xpAwarded) {
+            assignmentDao.update(withXp.toEntity())
+        }
+        return Result.success(withXp)
     }
 
     override suspend fun submitFeedback(feedback: ChallengeFeedback): Result<Unit> {

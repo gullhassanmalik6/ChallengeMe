@@ -4,9 +4,11 @@ import com.challengeme.app.data.local.SessionLocalDataSource
 import com.challengeme.app.data.local.SessionStore
 import com.challengeme.app.data.repository.LocalAuthRepository
 import com.challengeme.app.data.repository.LocalChallengeRepository
+import com.challengeme.app.data.repository.LocalProgressRepository
 import com.challengeme.app.data.repository.UserPreferencesRepositoryImpl
 import com.challengeme.app.domain.repository.AuthRepository
 import com.challengeme.app.domain.repository.ChallengeRepository
+import com.challengeme.app.domain.repository.ProgressRepository
 import com.challengeme.app.domain.repository.UserPreferencesRepository
 import dagger.Binds
 import dagger.Module
@@ -37,4 +39,10 @@ abstract class RepositoryModule {
     abstract fun bindChallengeRepository(
         impl: LocalChallengeRepository,
     ): ChallengeRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindProgressRepository(
+        impl: LocalProgressRepository,
+    ): ProgressRepository
 }

@@ -46,4 +46,58 @@ interface ChallengeAssignmentDao {
         """,
     )
     suspend fun recentCompletedChallengeIds(userId: String, sinceEpochMs: Long): List<String>
+
+    @Query(
+        """
+        SELECT COUNT(*) FROM challenge_assignments
+        WHERE userId = :userId AND status = 'COMPLETED'
+        """,
+    )
+    fun observeCompletedCount(userId: String): Flow<Int>
+
+    @Query(
+        """
+        SELECT COUNT(*) FROM challenge_assignments
+        WHERE userId = :userId AND status = 'COMPLETED'
+        """,
+    )
+    suspend fun completedCount(userId: String): Int
+
+    @Query(
+        """
+        SELECT DISTINCT c.categoryId FROM challenge_assignments a
+        INNER JOIN challenges c ON c.id = a.challengeId
+        WHERE a.userId = :userId AND a.status = 'COMPLETED'
+        """,
+    )
+    suspend fun completedCategoryIds(userId: String): List<String>
+
+    @Query(
+        """
+        SELECT c.categoryId FROM challenge_assignments a
+        INNER JOIN challenges c ON c.id = a.challengeId
+        WHERE a.userId = :userId AND a.status = 'COMPLETED'
+        """,
+    )
+    suspend fun completedCategoryIdRows(userId: String): List<String>
+
+    @Query(
+        """
+        SELECT COUNT(DISTINCT c.categoryId) FROM challenge_assignments a
+        INNER JOIN challenges c ON c.id = a.challengeId
+        WHERE a.userId = :userId AND a.status = 'COMPLETED'
+        """,
+    )
+    fun observeCategoriesExploredCount(userId: String): Flow<Int>
+
+    @Query(
+        """
+        SELECT COUNT(*) FROM challenge_assignments a
+        INNER JOIN challenges c ON c.id = a.challengeId
+        WHERE a.userId = :userId
+          AND a.status = 'COMPLETED'
+          AND c.categoryId = :categoryId
+        """,
+    )
+    suspend fun completedCountInCategory(userId: String, categoryId: String): Int
 }

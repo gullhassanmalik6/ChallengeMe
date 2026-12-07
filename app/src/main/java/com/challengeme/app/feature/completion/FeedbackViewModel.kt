@@ -25,6 +25,7 @@ data class FeedbackUiState(
     val enjoyment: Int = 4,
     val difficulty: Int = 3,
     val reflection: String = "",
+    val xpAwarded: Int? = null,
     val isBusy: Boolean = false,
 )
 
@@ -41,6 +42,17 @@ class FeedbackViewModel @Inject constructor(
 
     private val _events = MutableSharedFlow<UiEvent>()
     val events: SharedFlow<UiEvent> = _events.asSharedFlow()
+
+    init {
+        viewModelScope.launch {
+            when (val result = challengeRepository.getAssignment(assignmentId)) {
+                is Result.Success -> {
+                    _uiState.update { it.copy(xpAwarded = result.data.first.xpAwarded) }
+                }
+                is Result.Error -> Unit
+            }
+        }
+    }
 
     fun onEnjoymentChanged(value: Int) {
         _uiState.update { it.copy(enjoyment = value) }

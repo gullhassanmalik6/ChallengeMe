@@ -8,6 +8,7 @@ import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import com.challengeme.app.R
 import com.challengeme.app.core.ui.collectLatestStarted
 import com.challengeme.app.core.ui.handleUiEvent
 import com.challengeme.app.databinding.FragmentFeedbackBinding
@@ -47,6 +48,11 @@ class FeedbackFragment : Fragment() {
             binding.progress.isVisible = state.isBusy
             binding.enjoymentValue.text = state.enjoyment.toString()
             binding.difficultyValue.text = state.difficulty.toString()
+            val xp = state.xpAwarded
+            binding.xpEarnedText.isVisible = xp != null && xp > 0
+            if (xp != null && xp > 0) {
+                binding.xpEarnedText.text = getString(R.string.feedback_xp_earned_format, xp)
+            }
         }
         collectLatestStarted(viewModel.events) { handleUiEvent(it) }
     }

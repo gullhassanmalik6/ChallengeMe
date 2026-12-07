@@ -10,8 +10,8 @@
 | 1 | Project foundation | Gradle, Hilt, Room deps, DataStore, network shell, Navigation host, error model, tests — **complete** |
 | 2 | User entry | Splash, onboarding, auth, guest mode, preferences — **complete** (local auth adapter) |
 | 3 | Core challenges | Home, daily, details, discovery, mystery, accept/complete/feedback — **complete** (local Room catalog) |
-| 4 | Gamification | XP, levels, achievements, streaks, stats — **next** |
-| 5 | Supporting | History, journal, saved, profile, settings, notifications, offline sync, privacy |
+| 4 | Gamification | XP, levels, achievements, streaks, stats — **complete** (local progress adapter) |
+| 5 | Supporting | History, journal, saved, profile, settings, notifications, offline sync, privacy — **next** |
 | 6 | Quality | Automated tests, security/performance/accessibility review, release prep |
 
 ## Explicitly deferred (post-MVP / later)

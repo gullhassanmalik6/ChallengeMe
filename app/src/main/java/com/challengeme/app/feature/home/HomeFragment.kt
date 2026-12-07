@@ -36,6 +36,8 @@ class HomeFragment : Fragment() {
         binding.buttonOpenDaily.setOnClickListener { viewModel.openDailyDetails() }
         binding.buttonDiscovery.setOnClickListener { viewModel.openDiscovery() }
         binding.buttonMystery.setOnClickListener { viewModel.openMystery() }
+        binding.buttonStats.setOnClickListener { viewModel.openStats() }
+        binding.buttonAchievements.setOnClickListener { viewModel.openAchievements() }
         binding.buttonRefresh.setOnClickListener { viewModel.refreshDaily() }
         binding.buttonLogout.setOnClickListener { viewModel.onLogoutClicked() }
         binding.buttonDeleteAccount.setOnClickListener { confirmDeleteAccount() }
@@ -51,6 +53,24 @@ class HomeFragment : Fragment() {
         binding.progress.isVisible = state.isLoading || state.isBusy
         binding.errorText.isVisible = state.errorMessageRes != null
         state.errorMessageRes?.let { binding.errorText.setText(it) }
+
+        val progress = state.progress
+        if (progress != null) {
+            binding.progressLevelText.text = getString(
+                R.string.home_level_format,
+                progress.level.level,
+                progress.level.title,
+            )
+            binding.progressXpText.text = getString(
+                R.string.home_xp_streak_format,
+                progress.totalXp,
+                progress.streak.current,
+            )
+            binding.homeXpProgress.max = progress.level.xpForNextLevel.coerceAtLeast(1)
+            binding.homeXpProgress.progress =
+                progress.level.xpIntoLevel.coerceAtMost(binding.homeXpProgress.max)
+            binding.homeXpProgress.isVisible = progress.level.xpForNextLevel > 0
+        }
 
         val daily = state.daily
         binding.dailyCard.isVisible = daily != null

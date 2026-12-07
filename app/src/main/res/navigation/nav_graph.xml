@@ -83,4 +83,16 @@
             app:argType="string" />
     </fragment>
 
+    <fragment
+        android:id="@+id/statsFragment"
+        android:name="com.challengeme.app.feature.progress.StatsFragment"
+        android:label="@string/stats_title"
+        tools:layout="@layout/fragment_stats" />
+
+    <fragment
+        android:id="@+id/achievementsFragment"
+        android:name="com.challengeme.app.feature.progress.AchievementsFragment"
+        android:label="@string/achievements_title"
+        tools:layout="@layout/fragment_achievements" />
+
 </navigation>

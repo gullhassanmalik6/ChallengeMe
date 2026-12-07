@@ -155,5 +155,26 @@
     <string name="error_timer_incomplete">Finish the timer before submitting.</string>
     <string name="message_password_recovery_requires_backend">Password recovery requires the ChallengeMe backend and is not available in this local build.</string>
     <string name="message_email_verification_requires_backend">Email verification requires the ChallengeMe backend and is not available in this local build.</string>
+
+    <string name="home_level_format">Level %1$d · %2$s</string>
+    <string name="home_xp_streak_format">%1$d XP · Streak %2$d</string>
+    <string name="action_view_stats">Stats</string>
+    <string name="action_view_achievements">Achievements</string>
+
+    <string name="stats_title">Your progress</string>
+    <string name="stats_level_format">Level %1$d · %2$s</string>
+    <string name="stats_xp_format">%1$d total XP</string>
+    <string name="stats_next_level_format">%1$d / %2$d XP toward next level</string>
+    <string name="stats_max_level">Max level reached</string>
+    <string name="stats_completed_format">Completed challenges: %1$d</string>
+    <string name="stats_categories_format">Categories explored: %1$d</string>
+    <string name="stats_streak_format">Streak: %1$d current · %2$d longest</string>
+    <string name="stats_achievements_format">Achievements: %1$d / %2$d</string>
+
+    <string name="achievements_title">Achievements</string>
+    <string name="achievements_empty">No achievements available yet.</string>
+    <string name="achievement_unlocked">Unlocked</string>
+    <string name="achievement_locked">Locked</string>
+    <string name="feedback_xp_earned_format">You earned %1$d XP on this challenge.</string>
 </resources>
 

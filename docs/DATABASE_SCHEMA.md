@@ -1,6 +1,6 @@
 # ChallengeMe — Database Schema
 
-**Status:** Phase 3 Room schema implemented locally; backend DDL still conceptual  
+**Status:** Phase 4 Room schema implemented locally (v2); backend DDL still conceptual  
 **Last updated:** 2026-12-08
 
 ## Backend (PostgreSQL)
@@ -16,10 +16,11 @@ Conceptual tables from the PRD (physical DDL deferred):
 ### Database
 
 - Name: `challenge_me.db`
-- Version: `1`
+- Version: `2`
 - Schema export: configured via KSP `room.schemaLocation`
+- Migration: `1 → 2` additive (`ChallengeMeMigrations.MIGRATION_1_2`)
 
-### Entities (Phase 3)
+### Entities (Phase 3–4)
 
 | Table | Purpose |
 | --- | --- |
@@ -28,6 +29,10 @@ Conceptual tables from the PRD (physical DDL deferred):
 | `challenge_assignments` | Per-user daily/manual assignments + status/evidence notes |
 | `challenge_feedback` | Post-completion ratings/comments |
 | `saved_challenges` | Local saved-challenge bookmarks (DAO ready; UI later) |
+| `xp_transactions` | Idempotent XP ledger (provisional until backend sync) |
+| `user_progress` | Total XP, streak counters, protection tokens |
+| `achievements` | Achievement definitions (seeded) |
+| `user_achievements` | Per-user unlock timestamps |
 
 ### Local repository behavior
 
@@ -35,13 +40,13 @@ Conceptual tables from the PRD (physical DDL deferred):
 - Daily assignment via `DailyChallengeSelector` (interests, difficulty, time budget, recent avoidance)
 - Replace daily challenge capped at ≤3/day
 - Discovery filters and mystery reveal operate on the local catalog
+- `LocalProgressRepository` awards XP on completion (idempotent), updates streaks, evaluates achievements
 - Designed to swap for a remote-backed repository without UI rewrites
 
 ### Planned additions (later phases)
 
-- Sync queue with idempotency keys
-- Saved challenges / history mirrors
+- Sync queue with backend reconciliation for provisional XP
+- History / journal surfaces
 - Evidence file metadata (not binary blobs)
-- Provisional XP / streak / achievement mirrors for offline-first
 
 Migrations must be additive and tested; destructive migration is not a production strategy.
