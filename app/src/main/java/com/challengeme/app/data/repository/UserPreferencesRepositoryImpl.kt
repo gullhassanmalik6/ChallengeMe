@@ -18,6 +18,14 @@ class UserPreferencesRepositoryImpl @Inject constructor(
         localDataSource.saveOnboarding(preferences.copy(onboardingCompleted = true))
     }
 
+    override suspend fun updatePreferences(preferences: UserPreferences) {
+        localDataSource.updatePreferences(preferences)
+    }
+
+    override suspend fun setNotificationsEnabled(enabled: Boolean) {
+        localDataSource.setNotificationsEnabled(enabled)
+    }
+
     override suspend fun markOnboardingCompleted() {
         localDataSource.markOnboardingCompleted()
     }

@@ -61,5 +61,7 @@ interface ChallengeRepository {
 
     suspend fun saveChallenge(userId: String, challengeId: String): Result<Unit>
 
+    suspend fun unsaveChallenge(userId: String, challengeId: String): Result<Unit>
+
     fun observeSavedChallengeIds(userId: String): Flow<Set<String>>
 }

@@ -15,6 +15,14 @@ internal class InMemoryUserPreferencesRepository : UserPreferencesRepository {
         state.value = preferences.copy(onboardingCompleted = true)
     }
 
+    override suspend fun updatePreferences(preferences: UserPreferences) {
+        state.value = preferences
+    }
+
+    override suspend fun setNotificationsEnabled(enabled: Boolean) {
+        state.value = state.value.copy(notificationsEnabled = enabled)
+    }
+
     override suspend fun markOnboardingCompleted() {
         state.value = state.value.copy(onboardingCompleted = true)
     }

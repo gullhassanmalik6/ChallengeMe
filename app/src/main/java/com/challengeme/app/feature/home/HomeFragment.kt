@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -38,9 +37,11 @@ class HomeFragment : Fragment() {
         binding.buttonMystery.setOnClickListener { viewModel.openMystery() }
         binding.buttonStats.setOnClickListener { viewModel.openStats() }
         binding.buttonAchievements.setOnClickListener { viewModel.openAchievements() }
+        binding.buttonHistory.setOnClickListener { viewModel.openHistory() }
+        binding.buttonSaved.setOnClickListener { viewModel.openSaved() }
+        binding.buttonJournal.setOnClickListener { viewModel.openJournal() }
+        binding.buttonProfile.setOnClickListener { viewModel.openProfile() }
         binding.buttonRefresh.setOnClickListener { viewModel.refreshDaily() }
-        binding.buttonLogout.setOnClickListener { viewModel.onLogoutClicked() }
-        binding.buttonDeleteAccount.setOnClickListener { confirmDeleteAccount() }
 
         collectLatestStarted(viewModel.uiState, ::render)
         collectLatestStarted(viewModel.events) { handleUiEvent(it) }
@@ -91,15 +92,6 @@ class HomeFragment : Fragment() {
             )
             binding.buttonOpenDaily.isEnabled = daily.assignment.status != ChallengeStatus.SKIPPED
         }
-    }
-
-    private fun confirmDeleteAccount() {
-        AlertDialog.Builder(requireContext())
-            .setTitle(R.string.delete_account_title)
-            .setMessage(R.string.delete_account_message)
-            .setPositiveButton(R.string.action_delete) { _, _ -> viewModel.onDeleteAccountClicked() }
-            .setNegativeButton(R.string.action_cancel, null)
-            .show()
     }
 
     override fun onDestroyView() {

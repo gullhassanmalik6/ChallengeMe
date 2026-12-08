@@ -143,23 +143,19 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch { _events.emit(UiEvent.Navigate(R.id.achievementsFragment)) }
     }
 
-    fun onLogoutClicked() {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isBusy = true) }
-            if (authRepository.logout() is Result.Success) {
-                _events.emit(UiEvent.Navigate(R.id.authWelcomeFragment, clearBackStack = true))
-            }
-            _uiState.update { it.copy(isBusy = false) }
-        }
+    fun openHistory() {
+        viewModelScope.launch { _events.emit(UiEvent.Navigate(R.id.historyFragment)) }
     }
 
-    fun onDeleteAccountClicked() {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isBusy = true) }
-            if (authRepository.deleteAccount() is Result.Success) {
-                _events.emit(UiEvent.Navigate(R.id.authWelcomeFragment, clearBackStack = true))
-            }
-            _uiState.update { it.copy(isBusy = false) }
-        }
+    fun openSaved() {
+        viewModelScope.launch { _events.emit(UiEvent.Navigate(R.id.savedFragment)) }
+    }
+
+    fun openJournal() {
+        viewModelScope.launch { _events.emit(UiEvent.Navigate(R.id.journalFragment)) }
+    }
+
+    fun openProfile() {
+        viewModelScope.launch { _events.emit(UiEvent.Navigate(R.id.profileSettingsFragment)) }
     }
 }

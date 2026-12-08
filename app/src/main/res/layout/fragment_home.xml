@@ -186,21 +186,40 @@
             android:text="@string/action_mystery_challenge" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/button_logout"
-            style="@style/Widget.Material3.Button.TextButton"
+            android:id="@+id/button_history"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_large"
+            android:layout_marginTop="@dimen/spacing_small"
             android:minHeight="@dimen/touch_target_min"
-            android:text="@string/action_logout" />
+            android:text="@string/action_history" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/button_delete_account"
-            style="@style/Widget.Material3.Button.TextButton"
+            android:id="@+id/button_saved"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
             android:minHeight="@dimen/touch_target_min"
-            android:text="@string/action_delete_account" />
+            android:text="@string/action_saved" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_journal"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:minHeight="@dimen/touch_target_min"
+            android:text="@string/action_journal" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_profile"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:minHeight="@dimen/touch_target_min"
+            android:text="@string/action_profile_settings" />
 
         <ProgressBar
             android:id="@+id/progress"

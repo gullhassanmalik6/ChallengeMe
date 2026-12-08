@@ -8,6 +8,10 @@ interface UserPreferencesRepository {
 
     suspend fun saveOnboarding(preferences: UserPreferences)
 
+    suspend fun updatePreferences(preferences: UserPreferences)
+
+    suspend fun setNotificationsEnabled(enabled: Boolean)
+
     suspend fun markOnboardingCompleted()
 
     suspend fun clearPreferences()

@@ -43,10 +43,15 @@ Conceptual tables from the PRD (physical DDL deferred):
 - `LocalProgressRepository` awards XP on completion (idempotent), updates streaks, evaluates achievements
 - Designed to swap for a remote-backed repository without UI rewrites
 
+### Phase 5 local library behavior
+
+- History / saved / journal are derived from existing Room tables (no schema bump)
+- Account deletion clears user-scoped assignments, feedback, saved rows, XP, progress, and achievements
+- Provisional XP rows remain marked until a real backend reconciles them
+
 ### Planned additions (later phases)
 
 - Sync queue with backend reconciliation for provisional XP
-- History / journal surfaces
 - Evidence file metadata (not binary blobs)
 
 Migrations must be additive and tested; destructive migration is not a production strategy.

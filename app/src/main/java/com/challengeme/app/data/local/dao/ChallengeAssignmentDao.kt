@@ -100,4 +100,25 @@ interface ChallengeAssignmentDao {
         """,
     )
     suspend fun completedCountInCategory(userId: String, categoryId: String): Int
+
+    @Query(
+        """
+        SELECT * FROM challenge_assignments
+        WHERE userId = :userId
+        ORDER BY updatedAtEpochMs DESC
+        """,
+    )
+    fun observeHistory(userId: String): Flow<List<ChallengeAssignmentEntity>>
+
+    @Query(
+        """
+        SELECT * FROM challenge_assignments
+        WHERE userId = :userId AND status = 'COMPLETED'
+        ORDER BY completedAtEpochMs DESC
+        """,
+    )
+    fun observeCompleted(userId: String): Flow<List<ChallengeAssignmentEntity>>
+
+    @Query("DELETE FROM challenge_assignments WHERE userId = :userId")
+    suspend fun deleteForUser(userId: String)
 }

@@ -8,6 +8,7 @@ import com.challengeme.app.data.security.PasswordHasher
 import com.challengeme.app.domain.model.SessionType
 import com.challengeme.app.domain.model.UserSession
 import com.challengeme.app.domain.repository.AuthRepository
+import com.challengeme.app.domain.repository.LibraryRepository
 import com.challengeme.app.domain.repository.UserPreferencesRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -24,6 +25,7 @@ class LocalAuthRepository @Inject constructor(
     private val sessionStore: SessionStore,
     private val passwordHasher: PasswordHasher,
     private val userPreferencesRepository: UserPreferencesRepository,
+    private val libraryRepository: LibraryRepository,
 ) : AuthRepository {
 
     override val session: Flow<UserSession?> = sessionStore.session
@@ -119,6 +121,10 @@ class LocalAuthRepository @Inject constructor(
     }
 
     override suspend fun deleteAccount(): Result<Unit> {
+        val userId = sessionStore.session.first()?.userId
+        if (userId != null) {
+            libraryRepository.clearUserData(userId)
+        }
         sessionStore.clearSession()
         sessionStore.clearLocalAccount()
         userPreferencesRepository.clearPreferences()

@@ -132,7 +132,44 @@
     <string name="message_feedback_saved">Thanks for the feedback.</string>
 
     <string name="delete_account_title">Delete account?</string>
-    <string name="delete_account_message">This clears your local session, local account credentials, and onboarding preferences on this device.</string>
+    <string name="delete_account_message">This clears your local session, credentials, preferences, challenge history, journal, saved items, XP, and achievements on this device.</string>
+
+    <string name="action_history">History</string>
+    <string name="action_saved">Saved challenges</string>
+    <string name="action_journal">Journal</string>
+    <string name="action_profile_settings">Profile and settings</string>
+    <string name="action_unsave">Remove</string>
+    <string name="action_save_settings">Save settings</string>
+    <string name="action_request_sync">Check sync status</string>
+    <string name="action_export_data">Export local data</string>
+
+    <string name="history_title">Challenge history</string>
+    <string name="history_empty">No challenge history yet.</string>
+    <string name="history_meta_format">%1$s · %2$s · %3$d XP</string>
+
+    <string name="saved_title">Saved challenges</string>
+    <string name="saved_empty">No saved challenges yet.</string>
+    <string name="saved_meta_format">%1$s · %2$d min · %3$d XP</string>
+
+    <string name="journal_title">Challenge journal</string>
+    <string name="journal_subtitle">Notes and reflections from completed challenges.</string>
+    <string name="journal_empty">Complete a challenge with a note or reflection to fill your journal.</string>
+    <string name="journal_meta_format">%1$s · %2$s</string>
+    <string name="journal_source_note">Completion note</string>
+    <string name="journal_source_reflection">Reflection</string>
+
+    <string name="profile_settings_title">Profile and settings</string>
+    <string name="settings_notifications">Daily challenge reminders</string>
+    <string name="settings_notifications_honesty">Reminders are local WorkManager notifications. Push delivery requires backend configuration.</string>
+    <string name="settings_sync_title">Offline and sync</string>
+    <string name="settings_sync_status_format">Local only · %1$d provisional XP rows\n%2$s</string>
+    <string name="message_settings_saved">Settings saved on this device.</string>
+    <string name="message_sync_local_only">Remote sync is not configured. Your data remains local.</string>
+
+    <string name="notification_channel_daily">Daily challenge</string>
+    <string name="notification_channel_daily_desc">Local reminders for your daily challenge</string>
+    <string name="notification_daily_title">Your daily challenge is waiting</string>
+    <string name="notification_daily_body">Open ChallengeMe and take today\'s small step.</string>
 
     <string name="error_generic">Something went wrong. Please try again.</string>
     <string name="error_network">No internet connection.</string>

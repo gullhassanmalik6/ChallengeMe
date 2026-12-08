@@ -41,6 +41,26 @@ class UserPreferencesLocalDataSource @Inject constructor(
     }
 
     suspend fun saveOnboarding(preferences: UserPreferences) {
+        writePreferences(preferences.copy(onboardingCompleted = true))
+    }
+
+    suspend fun updatePreferences(preferences: UserPreferences) {
+        writePreferences(preferences)
+    }
+
+    suspend fun setNotificationsEnabled(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[Keys.NOTIFICATIONS_ENABLED] = enabled
+        }
+    }
+
+    suspend fun markOnboardingCompleted() {
+        dataStore.edit { prefs ->
+            prefs[Keys.ONBOARDING_COMPLETED] = true
+        }
+    }
+
+    private suspend fun writePreferences(preferences: UserPreferences) {
         dataStore.edit { prefs ->
             prefs[Keys.ONBOARDING_COMPLETED] = preferences.onboardingCompleted
             prefs[Keys.DISPLAY_NAME] = preferences.displayName
@@ -52,12 +72,8 @@ class UserPreferencesLocalDataSource @Inject constructor(
             prefs[Keys.ACTIVITY_TYPES] = preferences.activityTypes.map { it.name }.toSet()
             prefs[Keys.NOTIFICATIONS_ENABLED] = preferences.notificationsEnabled
             prefs[Keys.OBJECTIVES] = preferences.personalObjectives
-        }
-    }
-
-    suspend fun markOnboardingCompleted() {
-        dataStore.edit { prefs ->
-            prefs[Keys.ONBOARDING_COMPLETED] = true
+            preferences.themeMode?.let { prefs[Keys.THEME_MODE] = it }
+                ?: prefs.remove(Keys.THEME_MODE)
         }
     }
 

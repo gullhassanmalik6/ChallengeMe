@@ -11,8 +11,8 @@
 | 2 | User entry | Splash, onboarding, auth, guest mode, preferences — **complete** (local auth adapter) |
 | 3 | Core challenges | Home, daily, details, discovery, mystery, accept/complete/feedback — **complete** (local Room catalog) |
 | 4 | Gamification | XP, levels, achievements, streaks, stats — **complete** (local progress adapter) |
-| 5 | Supporting | History, journal, saved, profile, settings, notifications, offline sync, privacy — **next** |
-| 6 | Quality | Automated tests, security/performance/accessibility review, release prep |
+| 5 | Supporting | History, journal, saved, profile, settings, notifications, offline sync, privacy — **complete** |
+| 6 | Quality | Automated tests, security/performance/accessibility review, release prep — **next** |
 
 ## Explicitly deferred (post-MVP / later)
 

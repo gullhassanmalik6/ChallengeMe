@@ -95,4 +95,28 @@
         android:label="@string/achievements_title"
         tools:layout="@layout/fragment_achievements" />
 
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.challengeme.app.feature.library.HistoryFragment"
+        android:label="@string/history_title"
+        tools:layout="@layout/fragment_history" />
+
+    <fragment
+        android:id="@+id/savedFragment"
+        android:name="com.challengeme.app.feature.library.SavedFragment"
+        android:label="@string/saved_title"
+        tools:layout="@layout/fragment_saved" />
+
+    <fragment
+        android:id="@+id/journalFragment"
+        android:name="com.challengeme.app.feature.library.JournalFragment"
+        android:label="@string/journal_title"
+        tools:layout="@layout/fragment_journal" />
+
+    <fragment
+        android:id="@+id/profileSettingsFragment"
+        android:name="com.challengeme.app.feature.profile.ProfileSettingsFragment"
+        android:label="@string/profile_settings_title"
+        tools:layout="@layout/fragment_profile_settings" />
+
 </navigation>

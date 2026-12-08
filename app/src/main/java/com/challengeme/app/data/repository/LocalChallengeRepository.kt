@@ -311,6 +311,11 @@ class LocalChallengeRepository @Inject constructor(
         return Result.success(Unit)
     }
 
+    override suspend fun unsaveChallenge(userId: String, challengeId: String): Result<Unit> {
+        savedChallengeDao.delete(userId, challengeId)
+        return Result.success(Unit)
+    }
+
     override fun observeSavedChallengeIds(userId: String): Flow<Set<String>> =
         savedChallengeDao.observeSavedIds(userId).map { it.toSet() }
 

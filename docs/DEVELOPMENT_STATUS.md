@@ -1,7 +1,7 @@
 # ChallengeMe — Development Status
 
 **Last updated:** 2026-12-08  
-**Current phase:** Phase 4 — Gamification (**complete**)
+**Current phase:** Phase 5 — Supporting features (**complete**)
 
 ## Summary
 
@@ -13,20 +13,20 @@
 | Phase 2 user entry | Complete |
 | Phase 3 core challenges | Complete (local/fake catalog + Room) |
 | Phase 4 gamification | Complete (local XP ledger / levels / streaks / achievements) |
-| Backend / Firebase | Not configured — local auth + local challenge/progress adapters |
+| Phase 5 supporting features | Complete (history, saved, journal, profile/settings, local reminders, privacy) |
+| Backend / Firebase | Not configured — local adapters only |
 
-## Phase 4 checklist
+## Phase 5 checklist
 
-- [x] XP ledger with idempotent keys (no duplicate award per assignment)
-- [x] Difficulty XP + first-challenge / first-category / streak milestone bonuses
-- [x] Configurable `LevelTable` (PRD milestones + interpolated intermediates)
-- [x] Streak rules (reset on miss; optional single-day protection token)
-- [x] Achievement catalog + evaluator (completions, streak, categories, level)
-- [x] Room v2 tables: `xp_transactions`, `user_progress`, `achievements`, `user_achievements`
-- [x] Home progress strip (level / XP / streak)
-- [x] Stats and Achievements screens
-- [x] Feedback shows XP earned
-- [x] Unit tests (`LevelTable`, `StreakRules`, `AchievementEvaluator`)
+- [x] Challenge history list
+- [x] Saved challenges list (open / remove)
+- [x] Journal from completion notes + feedback reflections
+- [x] Profile and settings (display name, difficulty, daily time, notifications)
+- [x] Local WorkManager daily reminder + POST_NOTIFICATIONS
+- [x] Offline sync honesty path (local-only status + provisional XP count)
+- [x] Local data export via share sheet
+- [x] Account deletion clears Room user data + prefs/session
+- [x] Unit test (`JournalAssembler`) + auth fake updates
 - [x] `assembleDebug` / unit tests / lint verification
 
 ## Verification (executed)
@@ -40,11 +40,11 @@
 ## Important assumptions
 
 - Application ID / namespace: `com.challengeme.app`
-- **Auth is a local DataStore adapter** (`LocalAuthRepository`)
-- **Challenges and progress are local adapters** (`LocalChallengeRepository`, `LocalProgressRepository`)
-- XP is provisional / offline-first until a real backend reconciles the ledger
+- Auth / challenges / progress / library are **local adapters**
+- Notifications are on-device WorkManager reminders, not push
+- Remote sync requires backend and is intentionally incomplete
 - Temporary Material3 theme retained; no final branding/navigation IA
 
 ## Recommended next step
 
-Phase 5 — Supporting features: history, journal, saved challenges, profile/settings, notifications, offline sync, privacy/deletion polish.
+Phase 6 — Quality: broader automated tests, security/performance/accessibility review, and release prep.

@@ -1,5 +1,6 @@
 package com.challengeme.app.core.ui
 
+import android.content.Intent
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -18,6 +19,14 @@ fun Fragment.handleUiEvent(event: UiEvent) {
             Toast.makeText(requireContext(), event.messageResId, Toast.LENGTH_LONG).show()
         is UiEvent.MessageText ->
             Toast.makeText(requireContext(), event.message, Toast.LENGTH_LONG).show()
+        is UiEvent.ShareText -> {
+            val share = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_SUBJECT, event.fileName)
+                putExtra(Intent.EXTRA_TEXT, event.content)
+            }
+            startActivity(Intent.createChooser(share, event.fileName))
+        }
         UiEvent.NavigateUp -> navController.navigateUp()
     }
 }

@@ -17,7 +17,12 @@ class LocalAuthRepositoryTest {
 
     private fun createRepository(): Pair<LocalAuthRepository, InMemoryUserPreferencesRepository> {
         val prefs = InMemoryUserPreferencesRepository()
-        val auth = LocalAuthRepository(InMemorySessionStore(), PasswordHasher(), prefs)
+        val auth = LocalAuthRepository(
+            sessionStore = InMemorySessionStore(),
+            passwordHasher = PasswordHasher(),
+            userPreferencesRepository = prefs,
+            libraryRepository = InMemoryLibraryRepository(),
+        )
         return auth to prefs
     }
 

@@ -24,6 +24,20 @@ interface XpTransactionDao {
 
     @Query("SELECT COALESCE(SUM(amount), 0) FROM xp_transactions WHERE userId = :userId")
     suspend fun totalXp(userId: String): Int
+
+    @Query(
+        """
+        SELECT COUNT(*) FROM xp_transactions
+        WHERE userId = :userId AND provisional = 1
+        """,
+    )
+    fun observeProvisionalCount(userId: String): Flow<Int>
+
+    @Query("SELECT * FROM xp_transactions WHERE userId = :userId ORDER BY createdAtEpochMs DESC")
+    suspend fun listForUser(userId: String): List<XpTransactionEntity>
+
+    @Query("DELETE FROM xp_transactions WHERE userId = :userId")
+    suspend fun deleteForUser(userId: String)
 }
 
 @Dao
@@ -39,6 +53,9 @@ interface UserProgressDao {
 
     @Update
     suspend fun update(progress: UserProgressEntity)
+
+    @Query("DELETE FROM user_progress WHERE userId = :userId")
+    suspend fun deleteForUser(userId: String)
 }
 
 @Dao
@@ -69,4 +86,7 @@ interface UserAchievementDao {
 
     @Query("SELECT COUNT(*) FROM user_achievements WHERE userId = :userId")
     fun observeCount(userId: String): Flow<Int>
+
+    @Query("DELETE FROM user_achievements WHERE userId = :userId")
+    suspend fun deleteForUser(userId: String)
 }
