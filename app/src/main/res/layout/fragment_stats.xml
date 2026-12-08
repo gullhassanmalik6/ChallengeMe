@@ -40,7 +40,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_small"
-            android:minHeight="8dp" />
+            android:minHeight="8dp"
+            android:contentDescription="@string/cd_xp_progress" />
 
         <TextView
             android:id="@+id/next_level_text"
@@ -88,6 +89,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="@dimen/spacing_large"
-            android:visibility="gone" />
+            android:visibility="gone"
+            android:contentDescription="@string/cd_loading" />
     </LinearLayout>
 </ScrollView>

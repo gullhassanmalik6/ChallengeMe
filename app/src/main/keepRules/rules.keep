@@ -1,12 +1,26 @@
-# Add project specific R8 rules here.
-# AGP will combine all keep rule files in src/main/keepRules to pass to R8
-#
-# For more details, see
-#   https://d.android.com/r/tools/r8/keep-rules
+# ChallengeMe R8 keep rules (AGP 9.3+ optimization DSL).
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Room entities / schema reflection
+-keep class com.challengeme.app.data.local.entity.** { *; }
+-keep class com.challengeme.app.data.local.database.** { *; }
+
+# Moshi Kotlin reflective adapters (network shell)
+-keepclassmembers class * {
+    @com.squareup.moshi.Json <fields>;
+}
+-keep class com.squareup.moshi.** { *; }
+-dontwarn com.squareup.moshi.**
+-keep class kotlin.Metadata { *; }
+
+# Hilt / Dagger workers
+-keep class * extends androidx.work.Worker
+-keep class * extends androidx.work.ListenableWorker {
+    public <init>(...);
+}
+-keep class * extends androidx.hilt.work.HiltWorkerFactory
+
+# Enums used across Room / DataStore serialization
+-keepclassmembers enum com.challengeme.app.domain.model.** {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}

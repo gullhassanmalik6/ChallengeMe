@@ -2,6 +2,7 @@ package com.challengeme.app.data.repository
 
 import com.challengeme.app.core.common.AppError
 import com.challengeme.app.core.common.Result
+import com.challengeme.app.core.network.AuthInterceptor
 import com.challengeme.app.data.security.PasswordHasher
 import com.challengeme.app.domain.model.SessionType
 import com.challengeme.app.domain.model.UserPreferences
@@ -22,6 +23,7 @@ class LocalAuthRepositoryTest {
             passwordHasher = PasswordHasher(),
             userPreferencesRepository = prefs,
             libraryRepository = InMemoryLibraryRepository(),
+            authInterceptor = AuthInterceptor(),
         )
         return auth to prefs
     }

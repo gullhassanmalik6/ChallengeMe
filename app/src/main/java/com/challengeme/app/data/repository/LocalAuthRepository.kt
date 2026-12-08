@@ -2,6 +2,7 @@ package com.challengeme.app.data.repository
 
 import com.challengeme.app.core.common.AppError
 import com.challengeme.app.core.common.Result
+import com.challengeme.app.core.network.AuthInterceptor
 import com.challengeme.app.data.local.LocalAccountRecord
 import com.challengeme.app.data.local.SessionStore
 import com.challengeme.app.data.security.PasswordHasher
@@ -26,6 +27,7 @@ class LocalAuthRepository @Inject constructor(
     private val passwordHasher: PasswordHasher,
     private val userPreferencesRepository: UserPreferencesRepository,
     private val libraryRepository: LibraryRepository,
+    private val authInterceptor: AuthInterceptor,
 ) : AuthRepository {
 
     override val session: Flow<UserSession?> = sessionStore.session
@@ -116,6 +118,7 @@ class LocalAuthRepository @Inject constructor(
     }
 
     override suspend fun logout(): Result<Unit> {
+        authInterceptor.updateToken(null)
         sessionStore.clearSession()
         return Result.success(Unit)
     }
@@ -125,6 +128,7 @@ class LocalAuthRepository @Inject constructor(
         if (userId != null) {
             libraryRepository.clearUserData(userId)
         }
+        authInterceptor.updateToken(null)
         sessionStore.clearSession()
         sessionStore.clearLocalAccount()
         userPreferencesRepository.clearPreferences()

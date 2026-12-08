@@ -100,7 +100,8 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="@dimen/spacing_medium"
             android:visibility="gone"
-            tools:visibility="visible" />
+            tools:visibility="visible"
+            android:contentDescription="@string/cd_loading" />
 
     </LinearLayout>
 </ScrollView>

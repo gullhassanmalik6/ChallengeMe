@@ -7,6 +7,9 @@
     <string name="auth_welcome_destination_label">Welcome</string>
     <string name="home_destination_label">Home</string>
     <string name="splash_loading_content_description">Loading ChallengeMe</string>
+    <string name="cd_loading">Loading</string>
+    <string name="cd_xp_progress">Experience progress toward next level</string>
+    <string name="cd_home_progress_strip">Your level, XP, and streak</string>
 
     <string name="action_login">Log in</string>
     <string name="action_register">Create account</string>

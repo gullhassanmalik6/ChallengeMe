@@ -71,7 +71,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_medium"
             android:visibility="gone"
-            tools:visibility="visible" />
+            tools:visibility="visible"
+            android:contentDescription="@string/cd_loading" />
 
         <TextView
             android:id="@+id/local_auth_notice"
