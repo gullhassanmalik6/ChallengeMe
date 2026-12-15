@@ -2,7 +2,6 @@ package com.challengeme.app.data.repository
 
 import com.challengeme.app.core.common.AppError
 import com.challengeme.app.core.common.Result
-import com.challengeme.app.core.network.AuthInterceptor
 import com.challengeme.app.data.local.LocalAccountRecord
 import com.challengeme.app.data.local.SessionStore
 import com.challengeme.app.data.security.PasswordHasher
@@ -18,8 +17,10 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Development/local authentication adapter.
- * Not a production Firebase integration.
+ * Local, on-device account adapter.
+ * Credentials never leave the device; the password is stored only as a
+ * salted PBKDF2 hash. There is no server account or password recovery,
+ * which the UI states plainly before registration.
  */
 @Singleton
 class LocalAuthRepository @Inject constructor(
@@ -27,7 +28,6 @@ class LocalAuthRepository @Inject constructor(
     private val passwordHasher: PasswordHasher,
     private val userPreferencesRepository: UserPreferencesRepository,
     private val libraryRepository: LibraryRepository,
-    private val authInterceptor: AuthInterceptor,
 ) : AuthRepository {
 
     override val session: Flow<UserSession?> = sessionStore.session
@@ -118,7 +118,6 @@ class LocalAuthRepository @Inject constructor(
     }
 
     override suspend fun logout(): Result<Unit> {
-        authInterceptor.updateToken(null)
         sessionStore.clearSession()
         return Result.success(Unit)
     }
@@ -128,15 +127,10 @@ class LocalAuthRepository @Inject constructor(
         if (userId != null) {
             libraryRepository.clearUserData(userId)
         }
-        authInterceptor.updateToken(null)
         sessionStore.clearSession()
         sessionStore.clearLocalAccount()
         userPreferencesRepository.clearPreferences()
         return Result.success(Unit)
-    }
-
-    override suspend fun signInWithGoogle(): Result<UserSession> {
-        return Result.error(AppError.Validation(MESSAGE_GOOGLE_NOT_CONFIGURED))
     }
 
     private suspend fun createEmailSession(
@@ -194,6 +188,5 @@ class LocalAuthRepository @Inject constructor(
         const val MESSAGE_INVALID_CREDENTIALS = "invalid_credentials"
         const val MESSAGE_NO_GUEST_SESSION = "no_guest_session"
         const val MESSAGE_NOT_GUEST = "not_guest"
-        const val MESSAGE_GOOGLE_NOT_CONFIGURED = "google_not_configured"
     }
 }

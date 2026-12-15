@@ -62,7 +62,6 @@ class ProfileSettingsFragment : Fragment() {
             }
         }
         binding.buttonSaveSettings.setOnClickListener { viewModel.saveSettings() }
-        binding.buttonSync.setOnClickListener { viewModel.requestSync() }
         binding.buttonExportData.setOnClickListener { viewModel.exportData() }
         binding.buttonLogout.setOnClickListener { viewModel.onLogoutClicked() }
         binding.buttonDeleteAccount.setOnClickListener { confirmDeleteAccount() }

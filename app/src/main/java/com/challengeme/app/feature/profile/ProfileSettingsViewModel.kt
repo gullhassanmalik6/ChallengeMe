@@ -128,21 +128,6 @@ class ProfileSettingsViewModel @Inject constructor(
         }
     }
 
-    fun requestSync() {
-        viewModelScope.launch {
-            val session = authRepository.session.first() ?: return@launch
-            _uiState.update { it.copy(isBusy = true) }
-            when (val result = libraryRepository.requestSync(session.userId)) {
-                is Result.Success -> {
-                    _uiState.update { it.copy(syncStatus = result.data) }
-                    _events.emit(UiEvent.Message(R.string.message_sync_local_only))
-                }
-                is Result.Error -> _events.emit(UiEvent.Message(R.string.error_generic))
-            }
-            _uiState.update { it.copy(isBusy = false) }
-        }
-    }
-
     fun exportData() {
         viewModelScope.launch {
             val session = authRepository.session.first() ?: return@launch

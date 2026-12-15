@@ -85,13 +85,6 @@
             android:minHeight="@dimen/touch_target_min"
             android:text="@string/action_register" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/button_email_verification_info"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="@dimen/touch_target_min"
-            android:text="@string/action_email_verification_info" />
 
         <ProgressBar
             android:id="@+id/progress"

@@ -1,39 +1,45 @@
 package com.challengeme.app.core.ui
 
-import androidx.core.os.bundleOf
+import android.os.Bundle
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
 import com.challengeme.app.R
 
+private fun NavOptions.Builder.withChallengeMeTransitions(): NavOptions.Builder =
+    setEnterAnim(R.anim.fade_slide_in)
+        .setExitAnim(R.anim.fade_out)
+        .setPopEnterAnim(R.anim.fade_slide_in)
+        .setPopExitAnim(R.anim.fade_out)
+
 fun NavController.navigateForUiEvent(event: UiEvent.Navigate) {
+    val builder = NavOptions.Builder().withChallengeMeTransitions()
     if (event.clearBackStack) {
-        val options = NavOptions.Builder()
-            .setPopUpTo(R.id.nav_graph, inclusive = true)
-            .build()
-        navigate(event.destinationId, null, options)
-    } else {
-        navigate(event.destinationId)
+        builder.setPopUpTo(R.id.nav_graph, inclusive = true)
     }
+    navigate(event.destinationId, null, builder.build())
 }
 
 fun NavController.navigateToChallengeDetail(assignmentId: String) {
     navigate(
         R.id.challengeDetailFragment,
-        bundleOf(ARG_ASSIGNMENT_ID to assignmentId),
+        Bundle().apply { putString(ARG_ASSIGNMENT_ID, assignmentId) },
+        NavOptions.Builder().withChallengeMeTransitions().build(),
     )
 }
 
 fun NavController.navigateToCompletion(assignmentId: String) {
     navigate(
         R.id.completionFragment,
-        bundleOf(ARG_ASSIGNMENT_ID to assignmentId),
+        Bundle().apply { putString(ARG_ASSIGNMENT_ID, assignmentId) },
+        NavOptions.Builder().withChallengeMeTransitions().build(),
     )
 }
 
 fun NavController.navigateToFeedback(assignmentId: String) {
     navigate(
         R.id.feedbackFragment,
-        bundleOf(ARG_ASSIGNMENT_ID to assignmentId),
+        Bundle().apply { putString(ARG_ASSIGNMENT_ID, assignmentId) },
+        NavOptions.Builder().withChallengeMeTransitions().build(),
     )
 }
 

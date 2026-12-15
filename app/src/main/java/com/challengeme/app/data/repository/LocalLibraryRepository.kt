@@ -109,17 +109,6 @@ class LocalLibraryRepository @Inject constructor(
             )
         }
 
-    override suspend fun requestSync(userId: String): Result<SyncStatus> {
-        val pending = xpTransactionDao.observeProvisionalCount(userId).first()
-        return Result.success(
-            SyncStatus(
-                mode = SyncMode.LOCAL_ONLY,
-                pendingProvisionalXpCount = pending,
-                detailMessage = SYNC_MESSAGE,
-            ),
-        )
-    }
-
     override suspend fun exportLocalData(userId: String): Result<LocalDataExport> {
         val history = observeHistory(userId).first()
         val journal = observeJournal(userId).first()
@@ -176,7 +165,7 @@ class LocalLibraryRepository @Inject constructor(
 
     private companion object {
         const val SYNC_MESSAGE =
-            "All challenge and progress data is stored on this device. " +
-                "Remote sync requires the ChallengeMe backend."
+"Everything is stored only on this device. Nothing is uploaded, " +
+                "and uninstalling the app removes this data."
     }
 }

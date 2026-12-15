@@ -33,14 +33,12 @@ class AuthWelcomeFragment : Fragment() {
         binding.buttonLogin.setOnClickListener { viewModel.onLoginClicked() }
         binding.buttonRegister.setOnClickListener { viewModel.onRegisterClicked() }
         binding.buttonGuest.setOnClickListener { viewModel.onContinueAsGuest() }
-        binding.buttonGoogle.setOnClickListener { viewModel.onGoogleSignInClicked() }
 
         collectLatestStarted(viewModel.uiState) { state ->
             binding.progress.isVisible = state.isLoading
             binding.buttonLogin.isEnabled = !state.isLoading
             binding.buttonRegister.isEnabled = !state.isLoading
             binding.buttonGuest.isEnabled = !state.isLoading
-            binding.buttonGoogle.isEnabled = !state.isLoading
         }
         collectLatestStarted(viewModel.events) { handleUiEvent(it) }
     }
