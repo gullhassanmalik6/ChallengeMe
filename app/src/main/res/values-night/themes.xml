@@ -1,7 +1,25 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- ChallengeMe design system (dark): violet/amber/teal,
+         rounded shapes, strong headline weights, 56dp pill-ish buttons. -->
     <style name="Base.Theme.ChallengeMe" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/brand_violet_light</item>
+        <item name="colorOnPrimary">#FF2E1065</item>
+        <item name="colorSecondary">@color/brand_amber_bright</item>
+        <item name="colorTertiary">#FF5EEAD4</item>
+        <item name="colorSurface">@color/surface_dark</item>
+        <item name="colorOnSurface">@color/on_surface_dark</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant_dark</item>
+        <item name="android:windowBackground">@color/surface_dark</item>
+        <item name="shapeAppearanceSmallComponent">@style/Shape.ChallengeMe.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/Shape.ChallengeMe.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/Shape.ChallengeMe.Large</item>
+        <item name="materialButtonStyle">@style/Widget.ChallengeMe.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.ChallengeMe.Card</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.ChallengeMe.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.ChallengeMe.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.ChallengeMe.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.ChallengeMe.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.ChallengeMe.TitleMedium</item>
     </style>
+
 </resources>

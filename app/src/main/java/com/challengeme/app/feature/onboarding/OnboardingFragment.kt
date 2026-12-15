@@ -1,9 +1,14 @@
 package com.challengeme.app.feature.onboarding
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -26,6 +31,15 @@ class OnboardingFragment : Fragment() {
     private var _binding: FragmentOnboardingBinding? = null
     private val binding get() = requireNotNull(_binding)
     private val viewModel: OnboardingViewModel by viewModels()
+
+    private val notificationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        viewModel.onNotificationsChanged(granted)
+        if (!granted) {
+            binding.switchNotifications.isChecked = false
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -55,13 +69,33 @@ class OnboardingFragment : Fragment() {
             viewModel.onDailyMinutesSelected(minutesFromId(checkedId))
         }
         binding.switchNotifications.setOnCheckedChangeListener { _, isChecked ->
-            viewModel.onNotificationsChanged(isChecked)
+            if (isChecked) {
+                ensureNotificationPermission()
+            } else {
+                viewModel.onNotificationsChanged(false)
+            }
         }
         binding.buttonSkip.setOnClickListener { viewModel.onSkipClicked() }
         binding.buttonContinue.setOnClickListener { viewModel.onContinueClicked() }
 
         collectLatestStarted(viewModel.uiState, ::renderState)
         collectLatestStarted(viewModel.events, ::handleEvent)
+    }
+
+    private fun ensureNotificationPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            viewModel.onNotificationsChanged(true)
+            return
+        }
+        val granted = ContextCompat.checkSelfPermission(
+            requireContext(),
+            Manifest.permission.POST_NOTIFICATIONS,
+        ) == PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            viewModel.onNotificationsChanged(true)
+        } else {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 
     private fun setupInterestChips() {

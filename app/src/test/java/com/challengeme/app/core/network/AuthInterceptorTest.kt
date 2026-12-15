@@ -1,58 +1,38 @@
 package com.challengeme.app.core.network
 
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.mockwebserver.MockResponse
-import okhttp3.mockwebserver.MockWebServer
-import org.junit.After
+import com.challengeme.app.data.local.database.ChallengeCatalogSeed
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
-import org.junit.Before
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class AuthInterceptorTest {
+/**
+ * Launch catalog sanity checks. (This file previously tested the removed
+ * network layer; ChallengeMe 1.0.0 is fully offline.)
+ */
+class ChallengeCatalogSeedTest {
 
-    private lateinit var server: MockWebServer
-    private lateinit var interceptor: AuthInterceptor
-
-    @Before
-    fun setUp() {
-        server = MockWebServer()
-        server.start()
-        interceptor = AuthInterceptor()
-    }
-
-    @After
-    fun tearDown() {
-        server.shutdown()
+    @Test
+    fun catalog_hasUniqueIdsAndValidCategories() {
+        val categoryIds = ChallengeCatalogSeed.categories.map { it.id }.toSet()
+        val challenges = ChallengeCatalogSeed.challenges
+        assertEquals(challenges.size, challenges.map { it.id }.toSet().size)
+        assertTrue(challenges.all { it.categoryId in categoryIds })
+        assertTrue(challenges.all { it.isActive })
     }
 
     @Test
-    fun attachesBearerTokenWhenPresent() {
-        server.enqueue(MockResponse().setBody("ok"))
-        interceptor.updateToken("secret-token")
-
-        client().newCall(
-            Request.Builder().url(server.url("/secure")).build(),
-        ).execute().close()
-
-        assertEquals("Bearer secret-token", server.takeRequest().getHeader("Authorization"))
+    fun catalog_isLargeEnoughForDailyUse() {
+        assertTrue(ChallengeCatalogSeed.challenges.size >= 48)
+        // Every onboarding time budget must have eligible challenges.
+        for (budget in listOf(5, 15, 30, 60)) {
+            val eligible = ChallengeCatalogSeed.challenges.count { it.estimatedMinutes <= budget }
+            assertTrue("budget $budget has only $eligible challenges", eligible >= 6)
+        }
     }
 
     @Test
-    fun omitsAuthorizationWhenTokenCleared() {
-        server.enqueue(MockResponse().setBody("ok"))
-        interceptor.updateToken("secret-token")
-        interceptor.updateToken(null)
-
-        client().newCall(
-            Request.Builder().url(server.url("/secure")).build(),
-        ).execute().close()
-
-        assertNull(server.takeRequest().getHeader("Authorization"))
+    fun catalog_coversEveryCategory() {
+        val covered = ChallengeCatalogSeed.challenges.map { it.categoryId }.toSet()
+        assertEquals(ChallengeCatalogSeed.categories.map { it.id }.toSet(), covered)
     }
-
-    private fun client(): OkHttpClient = OkHttpClient.Builder()
-        .addInterceptor(interceptor)
-        .build()
 }

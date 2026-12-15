@@ -34,7 +34,6 @@ class LoginFragment : Fragment() {
         binding.inputEmail.doAfterTextChanged { viewModel.onEmailChanged(it?.toString().orEmpty()) }
         binding.inputPassword.doAfterTextChanged { viewModel.onPasswordChanged(it?.toString().orEmpty()) }
         binding.buttonLogin.setOnClickListener { viewModel.onLoginClicked() }
-        binding.buttonForgotPassword.setOnClickListener { viewModel.onForgotPasswordClicked() }
 
         collectLatestStarted(viewModel.uiState) { state ->
             binding.progress.isVisible = state.isLoading

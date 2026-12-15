@@ -2,12 +2,17 @@ package com.challengeme.app.data.security
 
 import java.security.MessageDigest
 import java.security.SecureRandom
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
 import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Local-only salted SHA-256 hasher for Phase 2 development auth.
- * Production authentication will use Firebase / backend verification.
+ * Salted PBKDF2-HMAC-SHA256 hashing for the on-device account password.
+ * The password itself is never stored or transmitted; only the salt and
+ * derived hash stay in local storage. Note: hashes created by pre-launch
+ * development builds (single-round SHA-256) will not verify against this
+ * implementation, so those local accounts must be recreated.
  */
 @Singleton
 class PasswordHasher @Inject constructor() {
@@ -19,10 +24,17 @@ class PasswordHasher @Inject constructor() {
     }
 
     fun hash(password: String, saltHex: String): String {
-        val digest = MessageDigest.getInstance(ALGORITHM)
-        digest.update(saltHex.hexToBytes())
-        digest.update(password.toByteArray(Charsets.UTF_8))
-        return digest.digest().toHex()
+        val spec = PBEKeySpec(
+            password.toCharArray(),
+            saltHex.hexToBytes(),
+            ITERATIONS,
+            KEY_LENGTH_BITS,
+        )
+        return try {
+            SecretKeyFactory.getInstance(ALGORITHM).generateSecret(spec).encoded.toHex()
+        } finally {
+            spec.clearPassword()
+        }
     }
 
     fun verify(password: String, saltHex: String, expectedHash: String): Boolean {
@@ -43,7 +55,9 @@ class PasswordHasher @Inject constructor() {
     }
 
     private companion object {
-        const val ALGORITHM = "SHA-256"
+        const val ALGORITHM = "PBKDF2WithHmacSHA256"
+        const val ITERATIONS = 120_000
+        const val KEY_LENGTH_BITS = 256
         const val SALT_BYTES = 16
     }
 }

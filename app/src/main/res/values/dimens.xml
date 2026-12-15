@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Temporary spacing tokens; final design system deferred until UI/UX approval. -->
+    <!-- ChallengeMe design system: 4dp spacing grid, generous radii. -->
+    <dimen name="spacing_xs">4dp</dimen>
     <dimen name="spacing_small">8dp</dimen>
     <dimen name="spacing_medium">16dp</dimen>
     <dimen name="spacing_large">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="corner_small">12dp</dimen>
+    <dimen name="corner_medium">20dp</dimen>
+    <dimen name="corner_large">28dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="button_height">56dp</dimen>
     <dimen name="touch_target_min">48dp</dimen>
 </resources>

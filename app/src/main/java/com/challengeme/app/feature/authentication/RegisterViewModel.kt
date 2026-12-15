@@ -83,10 +83,4 @@ class RegisterViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = false) }
         }
     }
-
-    fun onEmailVerificationInfoClicked() {
-        viewModelScope.launch {
-            _events.emit(UiEvent.Message(R.string.message_email_verification_requires_backend))
-        }
-    }
 }

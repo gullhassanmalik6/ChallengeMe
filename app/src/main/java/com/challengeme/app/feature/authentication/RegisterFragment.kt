@@ -40,9 +40,6 @@ class RegisterFragment : Fragment() {
             viewModel.onConfirmPasswordChanged(it?.toString().orEmpty())
         }
         binding.buttonRegister.setOnClickListener { viewModel.onRegisterClicked() }
-        binding.buttonEmailVerificationInfo.setOnClickListener {
-            viewModel.onEmailVerificationInfoClicked()
-        }
 
         collectLatestStarted(viewModel.uiState) { state ->
             binding.progress.isVisible = state.isLoading
