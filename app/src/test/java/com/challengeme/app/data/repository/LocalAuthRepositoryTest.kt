@@ -2,7 +2,6 @@ package com.challengeme.app.data.repository
 
 import com.challengeme.app.core.common.AppError
 import com.challengeme.app.core.common.Result
-import com.challengeme.app.core.network.AuthInterceptor
 import com.challengeme.app.data.security.PasswordHasher
 import com.challengeme.app.domain.model.SessionType
 import com.challengeme.app.domain.model.UserPreferences
@@ -23,7 +22,6 @@ class LocalAuthRepositoryTest {
             passwordHasher = PasswordHasher(),
             userPreferencesRepository = prefs,
             libraryRepository = InMemoryLibraryRepository(),
-            authInterceptor = AuthInterceptor(),
         )
         return auth to prefs
     }
@@ -87,16 +85,5 @@ class LocalAuthRepositoryTest {
         assertNull(repository.session.first())
         assertFalse(prefs.current().onboardingCompleted)
         assertEquals("", prefs.current().displayName)
-    }
-
-    @Test
-    fun googleSignIn_returnsNotConfigured() = runTest {
-        val (repository, _) = createRepository()
-        val result = repository.signInWithGoogle()
-        assertTrue(result is Result.Error)
-        assertEquals(
-            "google_not_configured",
-            ((result as Result.Error).error as AppError.Validation).message,
-        )
     }
 }

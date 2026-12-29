@@ -19,8 +19,6 @@ interface LibraryRepository {
 
     fun observeSyncStatus(userId: String): Flow<SyncStatus>
 
-    suspend fun requestSync(userId: String): Result<SyncStatus>
-
     suspend fun exportLocalData(userId: String): Result<LocalDataExport>
 
     suspend fun clearUserData(userId: String): Result<Unit>

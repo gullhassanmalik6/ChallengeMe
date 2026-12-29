@@ -4,13 +4,6 @@
 -keep class com.challengeme.app.data.local.entity.** { *; }
 -keep class com.challengeme.app.data.local.database.** { *; }
 
-# Moshi Kotlin reflective adapters (network shell)
--keepclassmembers class * {
-    @com.squareup.moshi.Json <fields>;
-}
--keep class com.squareup.moshi.** { *; }
--dontwarn com.squareup.moshi.**
--keep class kotlin.Metadata { *; }
 
 # Hilt / Dagger workers
 -keep class * extends androidx.work.Worker

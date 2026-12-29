@@ -120,7 +120,7 @@ class CompletionViewModel @Inject constructor(
                     return@launch
                 }
                 CompletionMethod.PHOTO -> {
-                    // Phase 3: record optional reflection note; camera upload deferred.
+                    // Photos stay in the user's camera app; only the optional note is stored.
                 }
                 CompletionMethod.SELF_CONFIRMATION -> Unit
             }

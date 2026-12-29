@@ -67,10 +67,4 @@ class LoginViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = false) }
         }
     }
-
-    fun onForgotPasswordClicked() {
-        viewModelScope.launch {
-            _events.emit(UiEvent.Message(R.string.message_password_recovery_requires_backend))
-        }
-    }
 }

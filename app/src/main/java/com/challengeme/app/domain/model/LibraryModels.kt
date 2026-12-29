@@ -30,7 +30,7 @@ data class JournalEntry(
 data class SyncStatus(
     val mode: SyncMode = SyncMode.LOCAL_ONLY,
     val pendingProvisionalXpCount: Int = 0,
-    val detailMessage: String = "All challenge and progress data is stored on this device. Remote sync requires the ChallengeMe backend.",
+    val detailMessage: String = "Everything is stored only on this device. Nothing is uploaded.",
 )
 
 enum class SyncMode {

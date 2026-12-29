@@ -3,6 +3,7 @@ package com.challengeme.app.feature.onboarding
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.challengeme.app.R
+import com.challengeme.app.core.notifications.NotificationScheduler
 import com.challengeme.app.core.ui.UiEvent
 import com.challengeme.app.domain.model.ActivityType
 import com.challengeme.app.domain.model.AgeGroup
@@ -38,6 +39,7 @@ data class OnboardingUiState(
 class OnboardingViewModel @Inject constructor(
     private val userPreferencesRepository: UserPreferencesRepository,
     private val authRepository: AuthRepository,
+    private val notificationScheduler: NotificationScheduler,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(OnboardingUiState())
@@ -113,6 +115,8 @@ class OnboardingViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isSaving = true) }
             userPreferencesRepository.markOnboardingCompleted()
+            val prefs = userPreferencesRepository.preferences.first()
+            notificationScheduler.sync(prefs.notificationsEnabled)
             _events.emit(UiEvent.Navigate(R.id.homeFragment, clearBackStack = true))
             _uiState.update { it.copy(isSaving = false) }
         }
@@ -122,6 +126,7 @@ class OnboardingViewModel @Inject constructor(
         viewModelScope.launch {
             val state = _uiState.value
             _uiState.update { it.copy(isSaving = true) }
+            notificationScheduler.sync(state.notificationsEnabled)
             userPreferencesRepository.saveOnboarding(
                 UserPreferences(
                     onboardingCompleted = true,

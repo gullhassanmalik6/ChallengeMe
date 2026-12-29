@@ -19,3 +19,10 @@ google-services.json
 *.keystore
 secrets.properties
 # Keep Room schemas in VCS when present; ignore only local IDE noise above.
+
+# Release signing (never commit)
+keystore.properties
+*.aab
+*.apk
+
+.kotlin/

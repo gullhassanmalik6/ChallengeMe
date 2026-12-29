@@ -19,12 +19,12 @@ class ResultTest {
 
     @Test
     fun error_exposesAppError() {
-        val result: Result<Int> = Result.error(AppError.Network)
+        val result: Result<Int> = Result.error(AppError.NotFound)
 
         assertTrue(result.isError)
         assertNull(result.getOrNull())
         result.onError { error ->
-            assertEquals(AppError.Network, error)
+            assertEquals(AppError.NotFound, error)
         }
     }
 
@@ -37,9 +37,9 @@ class ResultTest {
 
     @Test
     fun map_preservesError() {
-        val mapped = Result.error(AppError.Timeout).map { 1 }
+        val mapped = Result.error(AppError.Unknown("boom")).map { 1 }
 
         assertTrue(mapped is Result.Error)
-        assertEquals(AppError.Timeout, (mapped as Result.Error).error)
+        assertEquals(AppError.Unknown("boom"), (mapped as Result.Error).error)
     }
 }

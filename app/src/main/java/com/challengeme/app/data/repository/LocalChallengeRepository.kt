@@ -50,10 +50,10 @@ class LocalChallengeRepository @Inject constructor(
 
     private suspend fun ensureSeeded() {
         if (seeded.get()) return
-        if (challengeDao.count() == 0) {
-            categoryDao.upsertAll(ChallengeCatalogSeed.categories)
-            challengeDao.upsertAll(ChallengeCatalogSeed.challenges)
-        }
+        // Upsert unconditionally (once per process) so catalog additions and
+        // corrections shipped in app updates reach existing installs.
+        categoryDao.upsertAll(ChallengeCatalogSeed.categories)
+        challengeDao.upsertAll(ChallengeCatalogSeed.challenges)
         seeded.set(true)
     }
 
@@ -87,8 +87,11 @@ class LocalChallengeRepository @Inject constructor(
             return loadDaily(existing.id)
         }
 
-        val selected = selectChallenge(userId, preferences)
-            ?: return Result.error(AppError.Validation(MESSAGE_NO_ELIGIBLE_CHALLENGE))
+        val selected = selectChallenge(
+            userId,
+            preferences,
+            seed = LocalDate.now(ZoneId.systemDefault()).toEpochDay(),
+        ) ?: return Result.error(AppError.Validation(MESSAGE_NO_ELIGIBLE_CHALLENGE))
 
         val now = Instant.now().toEpochMilli()
         val assignment = ChallengeAssignment(
@@ -146,6 +149,7 @@ class LocalChallengeRepository @Inject constructor(
             userId = current.userId,
             preferences = preferences,
             excludeIds = setOf(current.challengeId),
+            seed = System.nanoTime(),
         ) ?: return Result.error(AppError.Validation(MESSAGE_NO_ELIGIBLE_CHALLENGE))
 
         assignmentDao.update(
@@ -281,6 +285,7 @@ class LocalChallengeRepository @Inject constructor(
             userId = userId,
             preferences = preferences,
             availableMinutesOverride = availableMinutes,
+            seed = System.nanoTime(),
         ) ?: return Result.error(AppError.Validation(MESSAGE_NO_ELIGIBLE_CHALLENGE))
 
         val now = Instant.now().toEpochMilli()
@@ -357,6 +362,7 @@ class LocalChallengeRepository @Inject constructor(
         preferences: UserPreferences,
         excludeIds: Set<String> = emptySet(),
         availableMinutesOverride: Int? = null,
+        seed: Long = 0L,
     ): Challenge? {
         val since = Instant.now().minusSeconds(30L * 24L * 60L * 60L).toEpochMilli()
         val recent = assignmentDao.recentCompletedChallengeIds(userId, since).toSet()
@@ -367,6 +373,7 @@ class LocalChallengeRepository @Inject constructor(
             recentCompletedIds = recent,
             excludeIds = excludeIds,
             availableMinutesOverride = availableMinutesOverride,
+            seed = seed,
         )
     }
 

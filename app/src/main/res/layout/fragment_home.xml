@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,32 +11,45 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:layoutAnimation="@anim/layout_stagger"
         android:padding="@dimen/spacing_large">
 
-        <TextView
-            android:id="@+id/home_welcome"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAppearance="?attr/textAppearanceHeadlineSmall"
-            tools:text="Welcome, Alex" />
-
-        <TextView
-            android:id="@+id/home_session_type"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_small"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            tools:text="Guest session" />
-
         <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_hero_gradient"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_large">
+
+            <TextView
+                android:id="@+id/home_welcome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                android:textColor="@color/white"
+                tools:text="Welcome, Alex" />
+
+            <TextView
+                android:id="@+id/home_session_type"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_small"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="#FFEDE9FE"
+                tools:text="Guest (on this device)" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/progress_strip"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_large"
-            android:background="?attr/colorSurfaceContainerHighest"
-            android:contentDescription="@string/cd_home_progress_strip"
-            android:orientation="vertical"
-            android:padding="@dimen/spacing_medium">
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:contentDescription="@string/cd_home_progress_strip">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
             <TextView
                 android:id="@+id/progress_level_text"
@@ -69,6 +83,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_stats"
+                    app:icon="@drawable/ic_chart"
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -78,6 +93,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_achievements"
+                    app:icon="@drawable/ic_trophy"
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -85,7 +101,8 @@
                     android:minHeight="@dimen/touch_target_min"
                     android:text="@string/action_view_achievements" />
             </LinearLayout>
-        </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:layout_width="match_parent"
@@ -94,16 +111,19 @@
             android:text="@string/daily_challenge_section_title"
             android:textAppearance="?attr/textAppearanceTitleMedium" />
 
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/daily_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_small"
-            android:background="?attr/colorSurfaceContainerHighest"
-            android:orientation="vertical"
-            android:padding="@dimen/spacing_medium"
             android:visibility="gone"
+            app:cardBackgroundColor="?attr/colorPrimaryContainer"
             tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
             <TextView
                 android:id="@+id/daily_title"
@@ -143,7 +163,8 @@
                 android:layout_marginTop="@dimen/spacing_medium"
                 android:minHeight="@dimen/touch_target_min"
                 android:text="@string/action_open_challenge" />
-        </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:id="@+id/empty_daily"
@@ -171,6 +192,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_discovery"
+            app:icon="@drawable/ic_compass"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -180,6 +202,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_mystery"
+            app:icon="@drawable/ic_mystery"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -189,6 +212,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_history"
+            app:icon="@drawable/ic_history"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -198,6 +222,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_saved"
+            app:icon="@drawable/ic_bookmark"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -207,6 +232,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_journal"
+            app:icon="@drawable/ic_journal"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -216,6 +242,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_profile"
+            app:icon="@drawable/ic_person"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

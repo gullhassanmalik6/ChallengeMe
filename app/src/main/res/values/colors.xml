@@ -2,4 +2,19 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- Brand: deep violet (primary), amber (secondary/celebration), teal (tertiary). -->
+    <color name="brand_violet">#FF5B21B6</color>
+    <color name="brand_violet_dark">#FF4C1D95</color>
+    <color name="brand_violet_light">#FFC4B5FD</color>
+    <color name="brand_amber">#FFB45309</color>
+    <color name="brand_amber_bright">#FFFBBF24</color>
+    <color name="brand_teal">#FF0F766E</color>
+    <color name="surface_light">#FFFFFBFF</color>
+    <color name="surface_variant_light">#FFE7E0EC</color>
+    <color name="on_surface_light">#FF1D1B20</color>
+    <color name="on_surface_variant_light">#FF49454F</color>
+    <color name="surface_dark">#FF141218</color>
+    <color name="surface_variant_dark">#FF49454F</color>
+    <color name="on_surface_dark">#FFE6E0E9</color>
+    <color name="on_surface_variant_dark">#FFCAC4D0</color>
 </resources>

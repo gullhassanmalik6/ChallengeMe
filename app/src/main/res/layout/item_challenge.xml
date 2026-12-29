@@ -5,6 +5,10 @@
     android:layout_height="wrap_content"
     android:minHeight="@dimen/touch_target_min"
     android:orientation="vertical"
+    android:layout_marginTop="@dimen/spacing_small"
+    android:background="?attr/colorSurfaceContainer"
+    android:paddingStart="@dimen/spacing_medium"
+    android:paddingEnd="@dimen/spacing_medium"
     android:paddingTop="@dimen/spacing_medium"
     android:paddingBottom="@dimen/spacing_medium">
 

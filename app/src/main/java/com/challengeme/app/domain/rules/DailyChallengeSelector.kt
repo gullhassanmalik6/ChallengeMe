@@ -5,6 +5,7 @@ import com.challengeme.app.domain.model.Challenge
 import com.challengeme.app.domain.model.ChallengeDifficulty
 import com.challengeme.app.domain.model.DifficultyPreference
 import com.challengeme.app.domain.model.UserPreferences
+import kotlin.random.Random
 
 object DailyChallengeSelector {
 
@@ -14,6 +15,7 @@ object DailyChallengeSelector {
         recentCompletedIds: Set<String>,
         excludeIds: Set<String> = emptySet(),
         availableMinutesOverride: Int? = null,
+        seed: Long = 0L,
     ): Challenge? {
         val minAge = preferences.ageGroup.toMinAge()
         val maxMinutes = availableMinutesOverride ?: preferences.availableDailyMinutes
@@ -38,8 +40,16 @@ object DailyChallengeSelector {
         }.sortedByDescending { it.second }
 
         val eligible = scored.filter { it.second >= 0 }.ifEmpty { scored }
-        return eligible.firstOrNull()?.first
+        if (eligible.isEmpty()) return null
+        // Pick among near-equal top scorers using the caller's seed (the date
+        // for the daily challenge) so users do not get the same single
+        // top-scored challenge every day.
+        val topScore = eligible.maxOf { it.second }
+        val nearTop = eligible.filter { it.second >= topScore - SCORE_WINDOW }
+        return nearTop[Random(seed).nextInt(nearTop.size)].first
     }
+
+    private const val SCORE_WINDOW = 9
 
     private fun AgeGroup?.toMinAge(): Int = when (this) {
         AgeGroup.AGE_13_17 -> 13

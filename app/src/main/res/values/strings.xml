@@ -14,9 +14,6 @@
     <string name="action_login">Log in</string>
     <string name="action_register">Create account</string>
     <string name="action_continue_as_guest">Continue as guest</string>
-    <string name="action_continue_with_google">Continue with Google</string>
-    <string name="action_forgot_password">Forgot password?</string>
-    <string name="action_email_verification_info">About email verification</string>
     <string name="action_save_and_continue">Save and continue</string>
     <string name="action_skip_for_now">Skip for now</string>
     <string name="action_logout">Log out</string>
@@ -31,7 +28,7 @@
     <string name="hint_confirm_password">Confirm password</string>
     <string name="hint_display_name">Display name</string>
 
-    <string name="notice_local_auth_adapter">Email and guest sign-in currently use a local development adapter. Google Sign-In and server auth require Firebase and backend configuration.</string>
+    <string name="notice_local_auth_adapter">ChallengeMe works fully offline. Your account and progress are stored only on this device — there is no server account, so keep your password safe: it cannot be recovered.</string>
 
     <string name="onboarding_title">Personalize your challenges</string>
     <string name="onboarding_subtitle">Answer what you can. You can change these later in settings.</string>
@@ -80,8 +77,8 @@
 
     <string name="home_welcome_format">Welcome, %1$s</string>
     <string name="home_guest_label">explorer</string>
-    <string name="session_type_guest">Guest session (local)</string>
-    <string name="session_type_email">Email session (local)</string>
+    <string name="session_type_guest">Guest (on this device)</string>
+    <string name="session_type_email">Local account (on this device)</string>
 
     <string name="daily_challenge_section_title">Today\'s challenge</string>
     <string name="daily_meta_format">%1$s · %2$d min · %3$d XP · %4$s</string>
@@ -119,7 +116,7 @@
     <string name="completion_text_hint">Write a short response about what you did or learned.</string>
     <string name="completion_timer_hint">Run the timer, then submit when it finishes.</string>
     <string name="completion_checklist_hint">Check off each step, then submit.</string>
-    <string name="completion_photo_hint">Photo upload is deferred. Add an optional private note for now.</string>
+    <string name="completion_photo_hint">ChallengeMe does not collect or upload photos. Take your photo with your camera app if you like, then add an optional private note here.</string>
     <string name="hint_completion_note">Notes (optional or required by method)</string>
     <string name="action_start_timer">Start timer</string>
     <string name="action_submit_completion">Submit completion</string>
@@ -143,7 +140,6 @@
     <string name="action_profile_settings">Profile and settings</string>
     <string name="action_unsave">Remove</string>
     <string name="action_save_settings">Save settings</string>
-    <string name="action_request_sync">Check sync status</string>
     <string name="action_export_data">Export local data</string>
 
     <string name="history_title">Challenge history</string>
@@ -163,11 +159,10 @@
 
     <string name="profile_settings_title">Profile and settings</string>
     <string name="settings_notifications">Daily challenge reminders</string>
-    <string name="settings_notifications_honesty">Reminders are local WorkManager notifications. Push delivery requires backend configuration.</string>
-    <string name="settings_sync_title">Offline and sync</string>
-    <string name="settings_sync_status_format">Local only · %1$d provisional XP rows\n%2$s</string>
+    <string name="settings_notifications_honesty">Reminders are created on this device. ChallengeMe sends no push notifications and collects no data.</string>
+    <string name="settings_sync_title">Your data</string>
+    <string name="settings_sync_status_format">Stored on this device · %1$d XP entries\n%2$s</string>
     <string name="message_settings_saved">Settings saved on this device.</string>
-    <string name="message_sync_local_only">Remote sync is not configured. Your data remains local.</string>
 
     <string name="notification_channel_daily">Daily challenge</string>
     <string name="notification_channel_daily_desc">Local reminders for your daily challenge</string>
@@ -175,17 +170,15 @@
     <string name="notification_daily_body">Open ChallengeMe and take today\'s small step.</string>
 
     <string name="error_generic">Something went wrong. Please try again.</string>
-    <string name="error_network">No internet connection.</string>
     <string name="error_display_name_required">Please enter a display name.</string>
     <string name="error_credentials_required">Email and password are required.</string>
     <string name="error_invalid_email">Enter a valid email address.</string>
     <string name="error_password_too_short">Password must be at least 8 characters.</string>
     <string name="error_account_exists">An account with this email already exists on this device.</string>
-    <string name="error_single_local_account">This development build supports one local email account per device.</string>
+    <string name="error_single_local_account">This device already has a local account with a different email. Log in with that account, or delete it from Profile and settings first.</string>
     <string name="error_account_not_found">No local account found for this email.</string>
     <string name="error_invalid_credentials">Incorrect email or password.</string>
     <string name="error_passwords_do_not_match">Passwords do not match.</string>
-    <string name="error_google_not_configured">Google Sign-In requires Firebase configuration and is not available yet.</string>
     <string name="error_daily_challenge_unavailable">Could not assign a suitable daily challenge.</string>
     <string name="error_challenge_not_found">Challenge not found.</string>
     <string name="error_no_replacements">No daily replacements left today.</string>
@@ -193,8 +186,6 @@
     <string name="error_completion_note_required">Please write a short response before submitting.</string>
     <string name="error_checklist_incomplete">Complete all checklist steps before submitting.</string>
     <string name="error_timer_incomplete">Finish the timer before submitting.</string>
-    <string name="message_password_recovery_requires_backend">Password recovery requires the ChallengeMe backend and is not available in this local build.</string>
-    <string name="message_email_verification_requires_backend">Email verification requires the ChallengeMe backend and is not available in this local build.</string>
 
     <string name="home_level_format">Level %1$d · %2$s</string>
     <string name="home_xp_streak_format">%1$d XP · Streak %2$d</string>

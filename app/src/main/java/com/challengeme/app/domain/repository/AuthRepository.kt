@@ -6,7 +6,9 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * Authentication contract.
- * Phase 2 ships a local DataStore adapter; Firebase/backend will replace it later.
+ * ChallengeMe accounts are local to the device: there is no server account,
+ * no email verification, and no password recovery. Guest use is fully
+ * supported and needs no account at all.
  */
 interface AuthRepository {
     val session: Flow<UserSession?>
@@ -33,10 +35,4 @@ interface AuthRepository {
     suspend fun logout(): Result<Unit>
 
     suspend fun deleteAccount(): Result<Unit>
-
-    /**
-     * Google Sign-In is not configured in Phase 2.
-     * Implementations must return a clear non-success result.
-     */
-    suspend fun signInWithGoogle(): Result<UserSession>
 }

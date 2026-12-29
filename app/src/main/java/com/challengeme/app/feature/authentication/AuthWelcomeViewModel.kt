@@ -58,17 +58,6 @@ class AuthWelcomeViewModel @Inject constructor(
         }
     }
 
-    fun onGoogleSignInClicked() {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
-            when (val result = authRepository.signInWithGoogle()) {
-                is Result.Success -> navigateAfterAuth()
-                is Result.Error -> _events.emit(UiEvent.Message(result.error.toAuthMessageRes()))
-            }
-            _uiState.update { it.copy(isLoading = false) }
-        }
-    }
-
     private suspend fun navigateAfterAuth() {
         val onboardingCompleted = userPreferencesRepository.preferences.first().onboardingCompleted
         val destination = if (onboardingCompleted) R.id.homeFragment else R.id.onboardingFragment

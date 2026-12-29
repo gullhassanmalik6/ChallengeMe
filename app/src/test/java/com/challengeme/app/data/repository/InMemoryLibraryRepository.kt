@@ -25,9 +25,6 @@ internal class InMemoryLibraryRepository : LibraryRepository {
 
     override fun observeSyncStatus(userId: String): Flow<SyncStatus> = flowOf(SyncStatus())
 
-    override suspend fun requestSync(userId: String): Result<SyncStatus> =
-        Result.success(SyncStatus())
-
     override suspend fun exportLocalData(userId: String): Result<LocalDataExport> =
         Result.success(LocalDataExport("test.txt", "test"))
 

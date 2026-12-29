@@ -13,10 +13,8 @@ fun AppError.toAuthMessageRes(): Int = when (this) {
         "single_local_account" -> R.string.error_single_local_account
         "account_not_found" -> R.string.error_account_not_found
         "invalid_credentials" -> R.string.error_invalid_credentials
-        "google_not_configured" -> R.string.error_google_not_configured
         "passwords_do_not_match" -> R.string.error_passwords_do_not_match
         else -> R.string.error_generic
     }
-    AppError.Network -> R.string.error_network
     else -> R.string.error_generic
 }
